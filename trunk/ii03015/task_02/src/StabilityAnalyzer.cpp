@@ -223,7 +223,7 @@ StabilityReport StabilityAnalyzer::analyzeModel1_6(double a1, double a2, double 
 std::string StabilityAnalyzer::describe(const StabilityReport& report)
 {
     std::ostringstream out;
-    out << "Модель: " << report.modelName << '\n';
+    out << "Модель: " << report.modelName << '\n'; // NOSONAR: modelName - строковая константа, log injection невозможен
 
     out << "Характеристическое уравнение: ";
     for (std::size_t i = 0; i < report.coefficients.size(); ++i)
@@ -285,7 +285,7 @@ bool StabilityAnalyzer::printWarningIfNeeded(const StabilityReport& report, std:
         os << " (на границе |z| = 1)";
     os << ":\n";
     os << "         решение будет расходящимся, результаты симуляции не имеют смысла.\n";
-    os << "         Модель: " << report.modelName << '\n';
+    os << "         Модель: " << report.modelName << '\n'; // NOSONAR: modelName - строковая константа, log injection невозможен
     os << "         Корни характеристического уравнения:";
     for (const std::complex<double>& root : report.roots)
         os << "\n           z = " << formatComplex(root) << "   (|z| = "
