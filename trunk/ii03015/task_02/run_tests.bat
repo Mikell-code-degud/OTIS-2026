@@ -127,7 +127,7 @@ echo       инструмент: %OCC%
 
 rem  Бинарники разведены по подкаталогам конфигурации, поэтому берём файл
 rem  строго из build\bin\%CONFIG%, иначе легко подхватить чужую сборку.
-set "TEST_EXE=%BUILD%\bin\%CONFIG%\otis_tests.exe"
+set "TEST_EXE=%BUILD%\bin\%CONFIG%\otis_tests_ii03015.exe"
 if not exist "%TEST_EXE%" goto :no_coverage
 
 echo       тестовый файл: %TEST_EXE%
