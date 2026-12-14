@@ -68,7 +68,7 @@ task_02_github/
 ```
 
 Единственный `CMakeLists.txt` находится в корне проекта: он описывает
-и библиотеку `otis_core`, и приложение, и тесты. Отдельного
+и библиотеку `otis_core_ii03015`, и приложение, и тесты. Отдельного
 `src/CMakeLists.txt` нет.
 
 Схема зависимостей:
@@ -126,11 +126,11 @@ classDiagram
 
 Основная программа из ЛР1 содержала `main()` и логику в одном каталоге,
 поэтому её нельзя было использовать в тестах. Теперь логика вынесена
-в статическую библиотеку `otis_core`:
+в статическую библиотеку `otis_core_ii03015`:
 
-- `otis_core` — модели, сигналы, симуляция, анализ устойчивости;
-- `otis_task_02` — консольное приложение (`main.cpp`);
-- `otis_tests` — тестовый исполняемый файл.
+- `otis_core_ii03015` — модели, сигналы, симуляция, анализ устойчивости;
+- `otis_task_02_ii03015` — консольное приложение (`main.cpp`);
+- `otis_tests_ii03015` — тестовый исполняемый файл.
 
 `main.cpp` **не входит** в библиотеку: иначе в тестовом проекте
 оказались бы два `main()` и линковка упала бы с `LNK2005`.
@@ -498,16 +498,16 @@ ctest --test-dir build -C Debug --output-on-failure
 Запуск отдельной группы тестов:
 
 ```bat
-build\bin\Debug\otis_tests.exe --gtest_filter=Model16ParamTest.*
-build\bin\Debug\otis_tests.exe --gtest_filter=SchurCriterion.*
-build\bin\Debug\otis_tests.exe --gtest_list_tests
+build\bin\Debug\otis_tests_ii03015.exe --gtest_filter=Model16ParamTest.*
+build\bin\Debug\otis_tests_ii03015.exe --gtest_filter=SchurCriterion.*
+build\bin\Debug\otis_tests_ii03015.exe --gtest_list_tests
 ```
 
 ### 6.4 Консольное приложение
 
 ```bat
-build\bin\Debug\otis_task_02.exe    # для конфигурации Debug
-build\bin\Release\otis_task_02.exe  # для конфигурации Release
+build\bin\Debug\otis_task_02_ii03015.exe    # для конфигурации Debug
+build\bin\Release\otis_task_02_ii03015.exe  # для конфигурации Release
 ```
 
 После ввода параметров программа выводит в терминал структурированный отчёт:
@@ -549,7 +549,7 @@ build\bin\Release\otis_task_02.exe  # для конфигурации Release
 Итоговая строка выводится `ctest` и дублируется в конце
 `run_tests.bat`.
 
-Вывод тестового приложения `otis_tests.exe` (полный список `[ RUN ]` /
+Вывод тестового приложения `otis_tests_ii03015.exe` (полный список `[ RUN ]` /
 `[ OK ]` по каждому тесту):
 
 ![Рис. 1 — прохождение тестов, часть 1](doc/Screenshots/tests.part1.png)
@@ -586,7 +586,7 @@ build\bin\Release\otis_task_02.exe  # для конфигурации Release
 
 `main.cpp` в покрытие не входит: он содержит диалог с пользователем
 и недоступен для юнит-тестов. Именно поэтому вся логика вынесена в
-`otis_core` — непокрытым остаётся только ввод-вывод.
+`otis_core_ii03015` — непокрытым остаётся только ввод-вывод.
 
 ### 7.3 Замечание о покрытии под MSVC
 
@@ -603,7 +603,7 @@ PDB-файлам.
 
 Бинарники конфигураций разведены по каталогам `build\bin\Debug` и
 `build\bin\Release`. Это важно именно для покрытия: при общем
-каталоге `Release`-сборка перезаписывала `otis_tests.exe`, оставляя
+каталоге `Release`-сборка перезаписывала `otis_tests_ii03015.exe`, оставляя
 рядом Debug-PDB, и `OpenCppCoverage` показывал `0 из 0 строк`.
 
 ---
