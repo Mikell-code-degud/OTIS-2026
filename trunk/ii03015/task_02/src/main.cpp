@@ -20,6 +20,17 @@
 
 namespace
 {
+std::string sanitizeForLog(const std::string& text)
+{
+    std::string clean;
+    clean.reserve(text.size());
+    for (char c : text)
+    {
+        if (c != '\n' && c != '\r' && c != '\t')
+            clean.push_back(c);
+    }
+    return clean;
+}
 int readInt(const std::string& prompt, int minValue)
 {
     int value;
@@ -188,7 +199,7 @@ int main()
     std::cout << "\n----------------------------------------------------------------------------\n";
     std::cout << "  РЕЗУЛЬТАТЫ СИМУЛЯЦИИ\n";
     std::cout << "----------------------------------------------------------------------------\n";
-    std::cout << "Модель:       " << setup.model->label() << '\n'; // NOSONAR: в вывод идут только константы и числа, пользовательский текст недостижим
+    std::cout << "Модель:       " << sanitizeForLog(setup.model->label()) << '\n';
     std::cout << "Сигнал:       ";
     switch (signal)
     {
